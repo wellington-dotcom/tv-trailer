@@ -8,33 +8,37 @@
 <script>
 // Página-ponte: toca um trailer do YouTube para um app de TV (que sozinho não tem endereço de site).
 // Avisa o app com {fmtv:'hd'} só quando toca em alta definição, ou {fmtv:'fail'}; o app manda {fmtv:'sound', on}.
+var pre = new URLSearchParams(location.search).get('pre') === '1';
 var v = new URLSearchParams(location.search).get('v') || '', player = null, told = false, start = Date.now();
 var HD = {hd720: 1, hd1080: 1, hd1440: 1, hd2160: 1, highres: 1};
 function say(m) { if (!told) { told = true; parent.postMessage(JSON.stringify(m), '*'); } }
 function onYouTubeIframeAPIReady() {
   player = new YT.Player('p', {width: '100%', height: '100%', videoId: v,
-    playerVars: {autoplay: 1, mute: 1, controls: 0, disablekb: 1, rel: 0, iv_load_policy: 3, playsinline: 1, vq: 'hd1080', cc_load_policy: 0, hl: 'pt-BR', cc_lang_pref: 'pt'},
+    playerVars: {autoplay: 1, mute: 1, controls: 0, disablekb: 1, rel: 0, iv_load_policy: 3, playsinline: 1, vq: 'hd720', cc_load_policy: 0, hl: 'pt-BR', cc_lang_pref: 'pt'},
     events: {
-      onReady: function (e) { e.target.mute(); try { e.target.setPlaybackQuality('hd1080'); } catch (x) {} e.target.playVideo(); },
+      onReady: function (e) { e.target.mute(); try { e.target.setPlaybackQuality('hd720'); } catch (x) {} e.target.playVideo(); },
       onStateChange: function (e) { if (e.data === 0) parent.postMessage(JSON.stringify({fmtv: 'ended'}), '*'); if (e.data === 1) { try { e.target.unloadModule('captions'); e.target.unloadModule('cc'); } catch (x) {} } },   // sem legenda
       onError: function () { say({fmtv: 'fail'}); }
     }});
   // Passa para o próximo 20 s antes do fim.
-  var near = false;
+  // Avisa 'soon' 35 s antes, para o app carregar o próximo escondido.
+  var near = false, soon = false;
   setInterval(function () {
     if (near || !player || !player.getDuration || player.getPlayerState() !== 1) return;
-    var d = player.getDuration();
-    if (d > 40 && d - player.getCurrentTime() <= 20) { near = true; parent.postMessage(JSON.stringify({fmtv: 'ended'}), '*'); }
+    var d = player.getDuration(), left = d - player.getCurrentTime();
+    if (!soon && d > 50 && left <= 35) { soon = true; parent.postMessage(JSON.stringify({fmtv: 'soon'}), '*'); }
+    if (d > 40 && left <= 20) { near = true; parent.postMessage(JSON.stringify({fmtv: 'ended'}), '*'); }
   }, 1000);
   setInterval(function () {
     if (told || !player || !player.getPlayerState) return;
-    if (player.getPlayerState() === 1 && HD[player.getPlaybackQuality()]) say({fmtv: 'hd', q: player.getPlaybackQuality()});
+    if (player.getPlayerState() === 1 && HD[player.getPlaybackQuality()]) { say({fmtv: 'hd', q: player.getPlaybackQuality()}); if (pre) { player.pauseVideo(); player.seekTo(0, true); } }
     else if (Date.now() - start > 25000) say({fmtv: 'fail'});
   }, 1000);
 }
 addEventListener('message', function (e) {
   if (e.source !== parent || !player || !player.mute) return;
   var d; try { d = JSON.parse(e.data); } catch (x) { return; }
+  if (d && d.fmtv === 'play') { pre = false; player.seekTo(0, true); player.playVideo(); }
   if (d && d.fmtv === 'sound') { if (d.on) { player.unMute(); player.setVolume(100); } else player.mute(); }
 });
 if (!/^[\w-]{6,20}$/.test(v)) say({fmtv: 'fail'});
