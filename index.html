@@ -14,7 +14,7 @@ var HD = {hd720: 1, hd1080: 1, hd1440: 1, hd2160: 1, highres: 1};
 function say(m) { if (!told) { told = true; parent.postMessage(JSON.stringify(m), '*'); } }
 function onYouTubeIframeAPIReady() {
   player = new YT.Player('p', {width: '100%', height: '100%', videoId: v,
-    playerVars: {autoplay: pre ? 0 : 1, mute: 1, controls: 0, disablekb: 1, rel: 0, iv_load_policy: 3, playsinline: 1, vq: 'hd720', cc_load_policy: 0, hl: 'pt-BR', cc_lang_pref: 'pt'},
+    playerVars: {autoplay: pre ? 0 : 1, mute: 1, controls: 0, disablekb: 1, rel: 0, iv_load_policy: 3, playsinline: 1, vq: 'hd720', cc_load_policy: 0, hl: 'pt-BR'},
     events: {
       onReady: function (e) { e.target.mute(); if (pre) { parent.postMessage(JSON.stringify({fmtv: 'ready'}), '*'); return; } try { e.target.setPlaybackQuality('hd720'); } catch (x) {} e.target.playVideo(); },
       onStateChange: function (e) { if (e.data === 0) parent.postMessage(JSON.stringify({fmtv: 'ended'}), '*'); if (e.data === 1) { try { e.target.unloadModule('captions'); e.target.unloadModule('cc'); } catch (x) {} } },   // sem legenda
