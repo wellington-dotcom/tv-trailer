@@ -19,6 +19,13 @@ function onYouTubeIframeAPIReady() {
       onStateChange: function (e) { if (e.data === 0) parent.postMessage(JSON.stringify({fmtv: 'ended'}), '*'); if (e.data === 1) { try { e.target.unloadModule('captions'); e.target.unloadModule('cc'); } catch (x) {} } },   // sem legenda
       onError: function () { say({fmtv: 'fail'}); }
     }});
+  // Passa para o próximo 20 s antes do fim.
+  var near = false;
+  setInterval(function () {
+    if (near || !player || !player.getDuration || player.getPlayerState() !== 1) return;
+    var d = player.getDuration();
+    if (d > 40 && d - player.getCurrentTime() <= 20) { near = true; parent.postMessage(JSON.stringify({fmtv: 'ended'}), '*'); }
+  }, 1000);
   setInterval(function () {
     if (told || !player || !player.getPlayerState) return;
     if (player.getPlayerState() === 1 && HD[player.getPlaybackQuality()]) say({fmtv: 'hd', q: player.getPlaybackQuality()});

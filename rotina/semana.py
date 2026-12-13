@@ -20,7 +20,7 @@ ESQUEMA = {
             "items": {
                 "type": "object",
                 "additionalProperties": False,
-                "required": ["titulo", "titulo_original", "ano", "tipo", "servico", "porque"],
+                "required": ["titulo", "titulo_original", "ano", "tipo", "servico", "porque", "trailer_youtube"],
                 "properties": {
                     "titulo": {"type": "string"},
                     "titulo_original": {"type": "string"},
@@ -28,6 +28,7 @@ ESQUEMA = {
                     "tipo": {"type": "string", "enum": ["filme", "serie"]},
                     "servico": {"type": "string", "enum": SERVICOS},
                     "porque": {"type": "string"},
+                    "trailer_youtube": {"type": "string"},
                 },
             },
         }
@@ -43,7 +44,10 @@ está elogiando. Misture lançamentos (a maioria) com alguns destaques recentes 
 de serviços variados. Confira que cada título está mesmo disponível no serviço indicado no Brasil hoje.
 
 Para cada um: título em português do Brasil, título original, ano de lançamento (da série: o da 1ª temporada), tipo,
-serviço e "porque": uma frase curta (até 110 caracteres), em português, dizendo por que vale ver agora, sem spoiler."""
+serviço e "porque": uma frase curta (até 110 caracteres), em português, dizendo por que vale ver agora, sem spoiler.
+E "trailer_youtube": o código (os 11 caracteres depois de watch?v=) do trailer DUBLADO em português no YouTube, de
+preferência do canal oficial do serviço ou do estúdio no Brasil; sem dublado, deixe vazio ("").
+Nunca um trailer legendado."""
 
 cliente = anthropic.Anthropic()
 with cliente.beta.messages.stream(
@@ -53,7 +57,7 @@ with cliente.beta.messages.stream(
     max_tokens=64000,
     thinking={"type": "adaptive"},
     output_config={"effort": "medium", "format": {"type": "json_schema", "schema": ESQUEMA}},
-    tools=[{"type": "web_search_20260318", "name": "web_search", "max_uses": 15, "user_location": {"type": "approximate", "country": "BR"}}],
+    tools=[{"type": "web_search_20260318", "name": "web_search", "max_uses": 30, "user_location": {"type": "approximate", "country": "BR"}}],
     messages=[{"role": "user", "content": pedido}],
 ) as fluxo:
     resposta = fluxo.get_final_message()
