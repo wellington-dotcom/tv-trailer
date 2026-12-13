@@ -2,19 +2,33 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <title>trailer</title>
-<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{width:100%;height:100%;border:0}</style>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#p{width:100%;height:100%}</style>
 <body>
+<div id="p"></div>
 <script>
-// Página-ponte: toca um trailer do YouTube para um app de TV, que sozinho não tem endereço de site.
-var v = new URLSearchParams(location.search).get('v') || '';
-if (/^[\w-]{6,20}$/.test(v)) {
-  var f = document.createElement('iframe');
-  f.allow = 'autoplay; encrypted-media';
-  f.src = 'https://www.youtube.com/embed/' + v + '?autoplay=1&mute=1&controls=0&disablekb=1&rel=0&iv_load_policy=3&playsinline=1&enablejsapi=1&loop=1&playlist=' + v;
-  document.body.appendChild(f);
-  addEventListener('message', function (e) {
-    if (e.source === parent) f.contentWindow.postMessage(e.data, 'https://www.youtube.com');
-    else if (e.source === f.contentWindow && e.origin === 'https://www.youtube.com') parent.postMessage(e.data, '*');
-  });
+// Página-ponte: toca um trailer do YouTube para um app de TV (que sozinho não tem endereço de site).
+// Avisa o app com {fmtv:'hd'} só quando toca em alta definição, ou {fmtv:'fail'}; o app manda {fmtv:'sound', on}.
+var v = new URLSearchParams(location.search).get('v') || '', player = null, told = false, start = Date.now();
+var HD = {hd720: 1, hd1080: 1, hd1440: 1, hd2160: 1, highres: 1};
+function say(m) { if (!told) { told = true; parent.postMessage(JSON.stringify(m), '*'); } }
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('p', {width: '100%', height: '100%', videoId: v,
+    playerVars: {autoplay: 1, mute: 1, controls: 0, disablekb: 1, rel: 0, iv_load_policy: 3, playsinline: 1, loop: 1, playlist: v, vq: 'hd1080'},
+    events: {
+      onReady: function (e) { e.target.mute(); try { e.target.setPlaybackQuality('hd1080'); } catch (x) {} e.target.playVideo(); },
+      onError: function () { say({fmtv: 'fail'}); }
+    }});
+  setInterval(function () {
+    if (told || !player || !player.getPlayerState) return;
+    if (player.getPlayerState() === 1 && HD[player.getPlaybackQuality()]) say({fmtv: 'hd', q: player.getPlaybackQuality()});
+    else if (Date.now() - start > 25000) say({fmtv: 'fail'});
+  }, 1000);
 }
+addEventListener('message', function (e) {
+  if (e.source !== parent || !player || !player.mute) return;
+  var d; try { d = JSON.parse(e.data); } catch (x) { return; }
+  if (d && d.fmtv === 'sound') { if (d.on) { player.unMute(); player.setVolume(100); } else player.mute(); }
+});
+if (!/^[\w-]{6,20}$/.test(v)) say({fmtv: 'fail'});
+else { var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s); }
 </script>
