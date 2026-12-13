@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>trailer</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{width:100%;height:100%;border:0}</style>
+<body>
+<script>
+// Página-ponte: toca um trailer do YouTube para um app de TV, que sozinho não tem endereço de site.
+var v = new URLSearchParams(location.search).get('v') || '';
+if (/^[\w-]{6,20}$/.test(v)) {
+  var f = document.createElement('iframe');
+  f.allow = 'autoplay; encrypted-media';
+  f.src = 'https://www.youtube.com/embed/' + v + '?autoplay=1&mute=1&controls=0&disablekb=1&rel=0&iv_load_policy=3&playsinline=1&enablejsapi=1&loop=1&playlist=' + v;
+  document.body.appendChild(f);
+  addEventListener('message', function (e) {
+    if (e.source === parent) f.contentWindow.postMessage(e.data, 'https://www.youtube.com');
+    else if (e.source === f.contentWindow && e.origin === 'https://www.youtube.com') parent.postMessage(e.data, '*');
+  });
+}
+</script>
