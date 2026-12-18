@@ -1,49 +1,22 @@
 {
- "semana": "2026-12-13",
+ "semana": "2026-12-18",
  "escolhas": [
   {
-   "titulo": "Dia D",
-   "titulo_original": "Disclosure Day",
-   "ano": 2026,
-   "tipo": "filme",
-   "servico": "Prime Video",
-   "porque": "O novo Spielberg entrou na assinatura no dia 12: ficção científica grandiosa para a tela grande de casa.",
-   "trailer_youtube": ""
-  },
-  {
-   "titulo": "Ponto Sem Retorno",
-   "titulo_original": "The Dog Stars",
-   "ano": 2026,
-   "tipo": "filme",
-   "servico": "Disney+",
-   "porque": "Thriller pós-apocalíptico de Ridley Scott com Jacob Elordi, recém-chegado ao Disney+.",
-   "trailer_youtube": ""
-  },
-  {
-   "titulo": "Da Magia à Sedução: Feitiço de Amor",
-   "titulo_original": "Practical Magic 2",
-   "ano": 2026,
-   "tipo": "filme",
-   "servico": "Max",
-   "porque": "Kidman e Bullock voltam como as irmãs Owens; o sucesso de bilheteria acaba de chegar à HBO Max.",
-   "trailer_youtube": ""
-  },
-  {
-   "titulo": "Missão Resgate de Natal",
-   "titulo_original": "The Man with the Bag",
-   "ano": 2026,
-   "tipo": "filme",
-   "servico": "Prime Video",
-   "porque": "Schwarzenegger como Papai Noel numa ação natalina: diversão leve para a família em dezembro.",
-   "trailer_youtube": ""
-  },
-  {
-   "titulo": "Em Ondas",
-   "titulo_original": "In Waves",
+   "titulo": "Ray Gunn",
+   "titulo_original": "Ray Gunn",
    "ano": 2026,
    "tipo": "filme",
    "servico": "Netflix",
-   "porque": "Estreou dia 11: animação sensível sobre amizade, luto e surfe, inspirada em uma história real.",
+   "porque": "Estreia de hoje: Brad Bird (Os Incríveis) volta à animação com um noir retrofuturista e muito estiloso.",
+   "trailer_youtube": "4bGyKpPH1CI"
+  },
+  {
+   "titulo": "Dia Ruim",
+   "titulo_original": "Bad Day",
+   "ano": 2026,
+   "tipo": "filme",
+   "servico": "Netflix",
+   "porque": "Cameron Diaz numa comédia caótica que estreou em 1º lugar no Top 10 mundial da Netflix.",
    "trailer_youtube": ""
   },
   {
@@ -52,7 +25,7 @@
    "ano": 2024,
    "tipo": "filme",
    "servico": "Netflix",
-   "porque": "Vencedor do Oscar com Fernanda Torres, agora na Netflix: imperdível para quem ainda não viu.",
+   "porque": "O drama de Walter Salles que ganhou o Oscar acabou de entrar na Netflix. Vale ver ou rever.",
    "trailer_youtube": ""
   },
   {
@@ -61,43 +34,61 @@
    "ano": 2025,
    "tipo": "filme",
    "servico": "Netflix",
-   "porque": "Fernanda Montenegro em grande atuação num drama real sobre coragem, recém-chegado ao catálogo.",
+   "porque": "Fernanda Montenegro está imensa neste suspense real, que chegou ao catálogo no começo do mês.",
    "trailer_youtube": ""
   },
   {
-   "titulo": "Saltburn",
-   "titulo_original": "Saltburn",
-   "ano": 2023,
+   "titulo": "Dia D",
+   "titulo_original": "Disclosure Day",
+   "ano": 2026,
    "tipo": "filme",
-   "servico": "Paramount+",
-   "porque": "Thriller provocador com Barry Keoghan e Jacob Elordi, que entrou no Paramount+ neste mês.",
+   "servico": "Prime Video",
+   "porque": "A ficção científica de Spielberg, um dos sucessos do ano, saiu do aluguel e entrou na assinatura.",
    "trailer_youtube": ""
   },
   {
-   "titulo": "Eu Só Posso Imaginar 2",
-   "titulo_original": "I Can Only Imagine 2",
+   "titulo": "O Convite",
+   "titulo_original": "The Invite",
+   "ano": 2026,
+   "tipo": "filme",
+   "servico": "Prime Video",
+   "porque": "A comédia de Olivia Wilde chegou dias depois de ganhar o prêmio de melhor filme no Gotham Awards.",
+   "trailer_youtube": ""
+  },
+  {
+   "titulo": "A Última Showgirl",
+   "titulo_original": "The Last Showgirl",
+   "ano": 2024,
+   "tipo": "filme",
+   "servico": "Prime Video",
+   "porque": "Pamela Anderson surpreende no papel mais elogiado da carreira, em drama sensível sobre Las Vegas.",
+   "trailer_youtube": ""
+  },
+  {
+   "titulo": "Ponto Sem Retorno",
+   "titulo_original": "The Dog Stars",
+   "ano": 2026,
+   "tipo": "filme",
+   "servico": "Disney+",
+   "porque": "Ridley Scott dirige Jacob Elordi num pós-apocalipse bonito de ver. A crítica gostou da dupla com a cadela.",
+   "trailer_youtube": ""
+  },
+  {
+   "titulo": "Resident Evil",
+   "titulo_original": "Resident Evil",
    "ano": 2026,
    "tipo": "filme",
    "servico": "Max",
-   "porque": "Continuação do drama musical inspirador, recém-chegada à HBO Max para ver em família.",
+   "porque": "O terror de Zach Cregger (A Hora do Mal), maior bilheteria da franquia, chega hoje às 22h.",
    "trailer_youtube": ""
   },
   {
-   "titulo": "Dia Ruim",
-   "titulo_original": "Bad Day",
-   "ano": 2026,
+   "titulo": "Chacrinha: O Velho Guerreiro",
+   "titulo_original": "Chacrinha: O Velho Guerreiro",
+   "ano": 2018,
    "tipo": "filme",
-   "servico": "Netflix",
-   "porque": "Cameron Diaz numa comédia caótica que estreou dia 11; a crítica não gostou, vale só pela diversão leve.",
-   "trailer_youtube": ""
-  },
-  {
-   "titulo": "Only Murders in the Building",
-   "titulo_original": "Only Murders in the Building",
-   "ano": 2021,
-   "tipo": "serie",
-   "servico": "Disney+",
-   "porque": "A 6ª temporada leva o trio a Londres, e a crítica fala na melhor fase em anos.",
+   "servico": "Max",
+   "porque": "Stepan Nercessian vive o Velho Guerreiro nesta cinebiografia divertida, que acabou de chegar à HBO Max.",
    "trailer_youtube": ""
   },
   {
@@ -106,16 +97,7 @@
    "ano": 2026,
    "tipo": "serie",
    "servico": "Netflix",
-   "porque": "Nova série brasileira da KondZilla sobre golpes digitais, estreou dia 9 e já está no Top 10.",
-   "trailer_youtube": ""
-  },
-  {
-   "titulo": "Maxton Hall – O Mundo Entre Nós",
-   "titulo_original": "Maxton Hall – Die Welt zwischen uns",
-   "ano": 2024,
-   "tipo": "serie",
-   "servico": "Prime Video",
-   "porque": "A temporada final estreou dia 9, com novos episódios toda quarta: hora da despedida de Ruby e James.",
+   "porque": "A nova série brasileira, sobre golpes digitais e bets, lidera o Top 10 da Netflix no Brasil.",
    "trailer_youtube": ""
   },
   {
@@ -124,16 +106,34 @@
    "ano": 2026,
    "tipo": "serie",
    "servico": "Netflix",
-   "porque": "Nova minissérie de Jane Austen com Emma Corrin, e Olivia Colman roubando a cena.",
+   "porque": "Minissérie em alta com Emma Corrin e Olivia Colman. Divide a crítica, mas visualmente é linda.",
    "trailer_youtube": ""
   },
   {
-   "titulo": "Sócrates Brasileiro",
-   "titulo_original": "Sócrates Brasileiro",
-   "ano": 2026,
+   "titulo": "Maxton Hall: O Mundo Entre Nós",
+   "titulo_original": "Maxton Hall – Die Welt zwischen uns",
+   "ano": 2024,
    "tipo": "serie",
-   "servico": "Globoplay",
-   "porque": "Walter Salles retrata o Doutor dentro e fora de campo em série documental muito elogiada.",
+   "servico": "Prime Video",
+   "porque": "A 3ª e última temporada do romance adolescente fenômeno chegou para quem quer ver o desfecho.",
+   "trailer_youtube": ""
+  },
+  {
+   "titulo": "Only Murders in the Building",
+   "titulo_original": "Only Murders in the Building",
+   "ano": 2021,
+   "tipo": "serie",
+   "servico": "Disney+",
+   "porque": "A 6ª temporada leva o trio para Londres. Para a crítica, é a melhor fase da série em anos.",
+   "trailer_youtube": ""
+  },
+  {
+   "titulo": "Só Acontece na Flórida",
+   "titulo_original": "It's Florida, Man",
+   "ano": 2024,
+   "tipo": "serie",
+   "servico": "Max",
+   "porque": "A 3ª temporada recria em episódios curtos e malucos as notícias mais absurdas da Flórida.",
    "trailer_youtube": ""
   },
   {
@@ -142,43 +142,43 @@
    "ano": 2024,
    "tipo": "serie",
    "servico": "Apple TV+",
-   "porque": "Vince Vaughn volta na 2ª temporada da comédia policial da Flórida, com episódio novo toda quarta.",
+   "porque": "Vince Vaughn volta na 2ª temporada com John Malkovich no elenco. Há episódios novos toda quarta.",
    "trailer_youtube": ""
   },
   {
-   "titulo": "Percy Jackson e os Olimpianos",
-   "titulo_original": "Percy Jackson and the Olympians",
-   "ano": 2023,
-   "tipo": "serie",
-   "servico": "Disney+",
-   "porque": "A 2ª temporada terminou dia 10: agora dá para maratonar tudo de uma vez.",
-   "trailer_youtube": ""
-  },
-  {
-   "titulo": "Tulsa King",
-   "titulo_original": "Tulsa King",
-   "ano": 2022,
-   "tipo": "serie",
-   "servico": "Paramount+",
-   "porque": "Stallone entra na reta final da 4ª temporada; o último episódio sai dia 18, junto com Frisco King.",
-   "trailer_youtube": ""
-  },
-  {
-   "titulo": "Strike",
-   "titulo_original": "C.B. Strike",
-   "ano": 2017,
-   "tipo": "serie",
-   "servico": "Max",
-   "porque": "Os episódios finais do novo caso do detetive saem dia 14, antes da série de Harry Potter.",
-   "trailer_youtube": ""
-  },
-  {
-   "titulo": "Trinity",
-   "titulo_original": "Trinity",
+   "titulo": "TIMBERLAKE",
+   "titulo_original": "TIMBERLAKE",
    "ano": 2026,
    "tipo": "serie",
-   "servico": "Netflix",
-   "porque": "Suspense político com Richard Madden que estreou no Top 3; a crítica ficou dividida.",
+   "servico": "Apple TV+",
+   "porque": "A série documental de Fisher Stevens sobre Justin Timberlake ganha a 3ª parte hoje.",
+   "trailer_youtube": ""
+  },
+  {
+   "titulo": "Frisco King",
+   "titulo_original": "Frisco King",
+   "ano": 2026,
+   "tipo": "serie",
+   "servico": "Paramount+",
+   "porque": "O derivado de Tulsa King com Samuel L. Jackson estreia hoje com dois episódios. A crítica aprovou.",
+   "trailer_youtube": ""
+  },
+  {
+   "titulo": "Pablo & Luisão",
+   "titulo_original": "Pablo & Luisão",
+   "ano": 2025,
+   "tipo": "serie",
+   "servico": "Globoplay",
+   "porque": "A 2ª temporada da comédia afetiva de Paulo Vieira saiu completa, com dez episódios para maratonar.",
+   "trailer_youtube": ""
+  },
+  {
+   "titulo": "Sócrates Brasileiro",
+   "titulo_original": "Sócrates Brasileiro",
+   "ano": 2026,
+   "tipo": "serie",
+   "servico": "Globoplay",
+   "porque": "Walter Salles revisita o Doutor e a Democracia Corinthiana numa série documental muito elogiada.",
    "trailer_youtube": ""
   }
  ]
